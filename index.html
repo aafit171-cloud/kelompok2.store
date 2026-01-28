@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Keren | Web Penjualan Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. RESET & VARIABLE --- */
+        :root {
+            --primary: #2563eb; /* Warna Utama (Biru Modern) */
+            --accent: #f59e0b;  /* Warna Aksen (Kuning Emas) */
+            --dark: #1e293b;    /* Warna Teks Gelap */
+            --light: #f8fafc;   /* Warna Background Terang */
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 2. NAVBAR --- */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            margin-top: 80px; /* Jarak karena navbar fixed */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        /* --- 4. PRODUK SECTION --- */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Kartu Produk yang Menarik */
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .category {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 10px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover {
+            background: var(--accent);
+        }
+
+        /* --- 5. FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Sederhana: sembunyikan menu di HP */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">TokoKeren.</div>
+            <ul class="nav-links">
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#">Tentang</a></li>
+            </ul>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart fa-lg"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Gaya Hidup Modern<br>Dimulai Di Sini</h1>
+            <p style="margin-bottom: 20px;">Temukan koleksi terbaik dengan harga terjangkau.</p>
+            <a href="#produk" class="btn">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <section id="produk" class="container">
+        <div class="section-title">
+            <h2>Produk Terlaris</h2>
+            <p>Pilihan terbaik minggu ini khusus untuk Anda</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" alt="Jam Tangan" class="product-image">
+                <div class="product-info">
+                    <span class="category">Aksesoris</span>
+                    <h3 class="product-title">Jam Tangan Minimalis</h3>
+                    <div class="price">Rp 250.000</div>
+                    <button class="btn-add" onclick="addToCart('Jam Tangan Minimalis')">
+                        <i class="fas fa-cart-plus"></i> Tambah Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Headphone" class="product-image">
+                <div class="product-info">
+                    <span class="category">Elektronik</span>
+                    <h3 class="product-title">Headphone Premium</h3>
+                    <div class="price">Rp 850.000</div>
+                    <button class="btn-add" onclick="addToCart('Headphone Premium')">
+                        <i class="fas fa-cart-plus"></i> Tambah Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Sepatu" class="product-image">
+                <div class="product-info">
+                    <span class="category">Fashion</span>
+                    <h3 class="product-title">Sneakers Merah</h3>
+                    <div class="price">Rp 450.000</div>
+                    <button class="btn-add" onclick="addToCart('Sneakers Merah')">
+                        <i class="fas fa-cart-plus"></i> Tambah Keranjang
+                    </button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" alt="Parfum" class="product-image">
+                <div class="product-info">
+                    <span class="category">Kecantikan</span>
+                    <h3 class="product-title">Parfum Mewah</h3>
+                    <div class="price">Rp 300.000</div>
+                    <button class="btn-add" onclick="addToCart('Parfum Mewah')">
+                        <i class="fas fa-cart-plus"></i> Tambah Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 TokoKeren. Dibuat dengan sepenuh hati.</p>
+    </footer>
+
+    <script>
+        let cartTotal = 0;
+
+        function addToCart(productName) {
+            // 1. Tambah Counter
+            cartTotal++;
+            document.getElementById('cart-count').innerText = cartTotal;
+
+            // 2. Animasi Feedback (Alert sederhana)
+            // Dalam praktek nyata, ini bisa diganti dengan 'Toast' yang lebih cantik
+            alert(productName + " berhasil masuk keranjang!");
+            
+            // 3. Efek Log (Bisa dilihat di Console Browser)
+            console.log("Ditambahkan: " + productName);
+        }
+    </script>
+</body>
+</html>
